@@ -1,0 +1,304 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--bg-secondary);
+  background-image: url('/light-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme .app-container {
+  background-color: var(--bg-secondary);
+  background-image: none;
+}
+
+.app-header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.mode-toggle {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-secondary);
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.mode-btn {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-menu);
+}
+
+.mode-btn.active {
+  background: var(--bg-primary);
+  color: var(--text-menu);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Heat Map special button */
+.heatmap-mode-btn {
+  position: relative;
+  border: 1.5px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.heatmap-mode-btn:hover:not(:disabled) {
+  border-color: rgba(255, 87, 34, 0.45);
+  color: #ff5722 !important;
+  background: rgba(255, 87, 34, 0.08) !important;
+}
+
+.heatmap-mode-btn.active {
+  background: linear-gradient(135deg, #ff5722, #f44336) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 18px rgba(244, 67, 54, 0.4) !important;
+  border-color: transparent !important;
+}
+
+/* When heat map is shown, make main take full height with no extra padding */
+.app-main.heatmap-fullscreen {
+  padding: 0;
+  overflow: hidden;
+}
+
+.mode-btn:hover:not(:disabled) {
+  background: var(--bg-primary);
+  color: var(--text-menu);
+}
+
+.mode-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 16px;
+  border-right: 1px solid var(--border-color);
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.user-name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.user-email {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.btn-logout {
+  padding: 8px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all 0.2s;
+}
+
+.btn-logout:hover {
+  background: var(--color-error);
+  border-color: var(--color-error-border);
+  color: var(--color-error-text);
+}
+
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.auth-required {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.auth-message {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.auth-message h2 {
+  margin: 0 0 12px 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.auth-message p {
+  margin: 0 0 24px 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.btn-primary-large {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: all 0.2s;
+}
+
+.btn-primary-large:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.coming-soon h2 {
+  font-size: 32px;
+  margin: 0 0 12px 0;
+  color: var(--text-primary);
+}
+
+.coming-soon p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 12px 16px;
+  }
+
+  .header-left {
+    width: 100%;
+  }
+
+  .app-title {
+    font-size: 18px;
+  }
+
+  .app-subtitle {
+    display: none;
+  }
+
+  .header-right {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .user-menu {
+    order: 3;
+    width: 100%;
+  }
+
+  .user-info {
+    flex: 1;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 12px;
+    padding-right: 0;
+  }
+
+  .btn-logout {
+    flex: 1;
+  }
+
+  .app-main {
+    padding: 16px;
+  }
+}
